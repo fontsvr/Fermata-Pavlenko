@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="force_dark">Forçar el mode fosc, si és compatible</string>
+    <string name="force_dark_sub">%1$s. Tria «Automàtic» per seguir el tema del dispositiu.</string>
+    <string name="force_dark_auto">Automàtic</string>
+    <string name="force_dark_enabled">Activat</string>
+    <string name="force_dark_disabled">Desactivat</string>
+    <string name="video_scaling_fill_proportional">Omplir proporcionalment</string>
+    <string name="video_scaling_stretch">Estirat</string>
+    <string name="video_scaling_unscaled">Mida original (sense escalar)</string>
+    <string name="open_on_start">Obrir a l’iniciar Fermata</string>
+    <string name="resume_last_video">Reprendre l’últim vídeo</string>
+    <string name="resume_last_video_sub">Quan obres YouTube, continua l’últim vídeo que vas deixar a mitges, per exemple després d’apagar el cotxe. Al cotxe s’obre en pausa.</string>
+    <string name="resume_last_video_within">Temps màxim per reprendre el vídeo al cotxe</string>
+    <string name="minutes_10">10 minuts</string>
+    <string name="minutes_30">30 minuts</string>
+    <string name="hours_1">1 hora</string>
+    <string name="hours_2">2 hores</string>
+    <string name="hours_6">6 hores</string>
+    <string name="hours_12">12 hores</string>
+    <string name="no_limit">Sense límit</string>
+    <string name="auto_highest_video_quality">Seleccionar automàticament la qualitat de vídeo més alta</string>
+    <string name="youtube_player_controls">Fer servir els controls de YouTube a pantalla completa</string>
+    <string name="youtube_player_controls_sub">Substitueix el tauler de controls de Fermata per la barra de progrés, els subtítols, els ajustos i el doble toc per avançar o retrocedir.</string>
+    <string name="try_to_skip_ad">Intentar ometre els anuncis</string>
+    <string name="sponsorblock_sub">Omet els fragments que ha marcat la comunitat mentre mires YouTube.</string>
+    <string name="sponsorblock_enable">Activar SponsorBlock</string>
+    <string name="sponsorblock_enable_sub">Consulta a sponsor.ajay.app els fragments marcats del vídeo actual.</string>
+    <string name="sponsorblock_cat_sponsor">Fragments patrocinats</string>
+    <string name="sponsorblock_cat_selfpromo">Autopromoció</string>
+    <string name="sponsorblock_cat_interaction">Recordatoris per marcar «M’agrada», subscriure’s o comentar</string>
+    <string name="sponsorblock_cat_intro">Introduccions i interludis</string>
+    <string name="sponsorblock_cat_outro">Pantalles finals i crèdits</string>
+    <string name="sponsorblock_cat_preview">Avanços i resums</string>
+    <string name="sponsorblock_cat_hook">Fragments per captar l’atenció</string>
+    <string name="sponsorblock_cat_music_offtopic">Fragments sense música</string>
+    <string name="sponsorblock_cat_filler">Contingut de farciment</string>
+    <string name="sponsorblock_cat_filler_sub">Categoria més estricta, desactivada per defecte.</string>
+    <string name="youtube_pause_on_leave">Posar en pausa en sortir de la pantalla</string>
+    <string name="youtube_pause_on_leave_sub">Posa el vídeo en pausa quan Fermata deixa de ser visible i el reprèn quan hi tornes. Si ho desactives, el vídeo continua en segon pla.</string>
+</resources>

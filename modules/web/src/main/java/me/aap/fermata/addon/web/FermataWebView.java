@@ -56,7 +56,7 @@ import me.aap.utils.ui.view.ToolBarView;
 public class FermataWebView extends WebView
 		implements TextChangedListener, TextView.OnEditorActionListener, PreferenceStore.Listener,
 		MainActivityListener {
-	private final boolean isCar;
+	private boolean isCar;
 	private WebBrowserAddon addon;
 	private FermataWebClient webClient;
 	private FermataChromeClient chrome;
@@ -68,12 +68,10 @@ public class FermataWebView extends WebView
 
 	public FermataWebView(Context context, AttributeSet attrs) {
 		super(context, attrs);
-		isCar = BuildConfig.AUTO && MainActivityDelegate.get(context).isCarActivityNotMirror();
 	}
 
 	public FermataWebView(Context context, AttributeSet attrs, int defStyleAttr) {
 		super(context, attrs, defStyleAttr);
-		isCar = BuildConfig.AUTO && MainActivityDelegate.get(context).isCarActivityNotMirror();
 	}
 
 	@SuppressLint("SetJavaScriptEnabled")
@@ -99,7 +97,10 @@ public class FermataWebView extends WebView
 		CookieManager.getInstance().setAcceptThirdPartyCookies(this, true);
 
 		addon.getPreferenceStore().addBroadcastListener(this);
-		getActivity().onSuccess(a -> a.addBroadcastListener(this));
+		getActivity().onSuccess(a -> {
+			isCar = BuildConfig.AUTO && a.isCarActivityNotMirror();
+			a.addBroadcastListener(this);
+		});
 
 		setDesktopMode(addon, false);
 		setForceDark(addon, false);

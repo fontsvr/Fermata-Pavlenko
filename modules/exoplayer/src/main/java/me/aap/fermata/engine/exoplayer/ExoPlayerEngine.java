@@ -14,7 +14,6 @@ import android.net.Uri;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.media3.common.C;
-import androidx.media3.common.Format;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.PlaybackException;
 import androidx.media3.common.PlaybackParameters;
@@ -268,14 +267,13 @@ public class ExoPlayerEngine extends MediaEngineBase implements Player.Listener 
 
 	@Override
 	public float getVideoWidth() {
-		Format f = player.getVideoFormat();
-		return (f == null) ? 0 : f.width;
+		VideoSize size = player.getVideoSize();
+		return size.width * size.pixelWidthHeightRatio;
 	}
 
 	@Override
 	public float getVideoHeight() {
-		Format f = player.getVideoFormat();
-		return (f == null) ? 0 : f.height;
+		return player.getVideoSize().height;
 	}
 
 	@Override

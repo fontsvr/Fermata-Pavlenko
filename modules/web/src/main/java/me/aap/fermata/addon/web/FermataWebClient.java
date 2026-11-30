@@ -69,7 +69,7 @@ public class FermataWebClient extends WebViewClientCompat {
 				MainActivityDelegate a =
 						MainActivityDelegate.getActivityDelegate(view.getContext()).peek();
 				if (a == null) return false;
-				if (!(a.showFragment(me.aap.fermata.R.id.youtube_fragment) instanceof YoutubeFragment f))
+				if (!(a.showYoutubeFragmentFromWeb() instanceof YoutubeFragment f))
 					return false;
 				f.loadUrl(request.getUrl().toString());
 				return true;

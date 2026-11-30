@@ -169,6 +169,7 @@ Apagado: pausa</string>
     <string name="video_scaling_best">Mejor ajuste</string>
     <string name="video_scaling_fill">Pantalla de relleno</string>
     <string name="video_scaling_orig">Tamaño original</string>
+    <string name="video_scaling_next">%1$s. Toca para pasar al siguiente formato de vídeo</string>
     
     
 
@@ -215,7 +216,8 @@ Apagado: pausa</string>
     <string name="filter">Filtro</string>
     <string name="settings">Configuración</string>
     <string name="menu">Menú</string>
-    <string name="exit">Salida</string>
+    <string name="exit">Salir</string>
+    <string name="restart">Reiniciar</string>
     <string name="cancel">Cancelar</string>
     <string name="got_to_current">Trayectoria actual</string>
 
@@ -243,7 +245,7 @@ Apagado: pausa</string>
     <string name="rewind">Rebobinar</string>
     <string name="fast_forward">Avance rápido</string>
     <string name="repeat">Repetir</string>
-    <string name="repeat_disable">No repitir</string>
+    <string name="repeat_disable">No repetir</string>
     <string name="shuffle">Aleatorio</string>
     <string name="shuffle_disable">No barajar</string>
     <string name="programme_guide">Programa guiado</string>
@@ -283,7 +285,7 @@ Apagado: pausa</string>
     <string name="delete_file_title">Eliminar archivo</string>
     <string name="delete_file_question">¿Estás seguro de que quieres eliminar un archivo\?</string>
     <string name="delete_file_failed">No se pudo eliminar el archivo %1$s</string>
-    <string name="loading">Cargardo…</string>
+    <string name="loading">Cargando…</string>
     <string name="press_back_again">Presione el botón Atrás nuevamente para salir.</string>
     <string name="please_restart_app">Reinicie la aplicación.</string>
     <string name="use_phone_to_grant_perm">Utilice su teléfono para otorgar los permisos necesarios.</string>
@@ -379,6 +381,8 @@ Por favor, reinicie la aplicación.</string>
         <p><b>Versión:</b> %1$s (%2$d)</p>
         <p><b>Página principal:</b> <a href="%3$s">%3$s</a></p>
         ]]></string>
+    <string name="about_build_info"><![CDATA[<p><small><b>Repositorio:</b> fontsvr/Fermata-Pavlenko<br/><b>Identificador de paquete:</b> %1$s</small></p>]]></string>
+
 
     <string name="err_failed_to_play">No se pudo reproducir %s</string>
     <string name="err_failed_to_play_cause">Error al reproducir %1$s: %2$s</string>
@@ -391,4 +395,12 @@ Por favor, reinicie la aplicación.</string>
     <string name="err_failed_to_download">No se pudo descargar %1$s</string>
     <string name="err_no_audio_record_perm">No se concede permiso de grabación de audio</string>
     <string name="err_failed_start_service">No se pudo iniciar el servicio: %s</string>
+
+    <string name="morphe_open_from_youtube">Abrir Morphe YouTube con el botón YouTube</string>
+    <string name="morphe_open_from_youtube_sub">Se aplica al botón YouTube del móvil. Android Auto y el televisor usan el reproductor integrado.</string>
+    <string name="morphe_check_status">Comprobar si Morphe YouTube está instalado</string>
+    <string name="morphe_status_installed">Morphe YouTube está instalado</string>
+    <string name="morphe_status_not_installed">Morphe YouTube no está instalado</string>
+    <string name="morphe_not_installed_fallback">Morphe YouTube no está instalado. Se abrirá el reproductor integrado de Fermata.</string>
+    <string name="morphe_launch_failed_fallback">No se pudo abrir Morphe YouTube. Se abrirá el reproductor integrado de Fermata.</string>
 </resources>

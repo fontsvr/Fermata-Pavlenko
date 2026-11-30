@@ -26,23 +26,28 @@ set(GGML_STATIC ${IS_RELEASE} CACHE BOOL "" FORCE)
 set(GGML_LTO ${IS_RELEASE} CACHE BOOL "" FORCE)
 
 if (CMAKE_ANDROID_ARCH_ABI MATCHES "arm64")
-    set(GGML_VULKAN ON CACHE BOOL "Enable Vulkan" FORCE)
-    FetchContent_Declare(vk_hpp GIT_REPOSITORY https://github.com/KhronosGroup/Vulkan-Hpp
-            GIT_TAG v1.3.275
-    )
-    # Pinned for reproducible builds (main @ 2026-11-04)
-    FetchContent_Declare(SPIRV-Headers GIT_REPOSITORY https://github.com/KhronosGroup/SPIRV-Headers
-            GIT_TAG 6efe5ae6b7c6ad29da3f2cc3f164b9c3d72b78b1
-            OVERRIDE_FIND_PACKAGE
-    )
-    FetchContent_MakeAvailable(vk_hpp SPIRV-Headers)
-    include_directories(${vk_hpp_SOURCE_DIR})
-    include_directories(${SPIRV-Headers_SOURCE_DIR}/include)
-    set(Vulkan_INCLUDE_DIR "${ANDROID_NDK}/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include")
-    set(Vulkan_GLSLC_EXECUTABLE "${ANDROID_NDK}/shader-tools/linux-x86_64/glslc" CACHE FILEPATH "" FORCE)
-    set(Vulkan_GLSLANG_VALIDATOR_EXECUTABLE "${Vulkan_GLSLC_EXECUTABLE}" CACHE FILEPATH "" FORCE)
-    set(Vulkan_glslangValidator_FOUND TRUE CACHE BOOL "" FORCE)
-    find_library(Vulkan_LIBRARY vulkan)
+    if (CMAKE_HOST_WIN32)
+        # Whisper's Vulkan setup uses Linux-host NDK paths. Keep the CPU backend on Windows.
+        set(GGML_VULKAN OFF CACHE BOOL "Enable Vulkan" FORCE)
+    else ()
+        set(GGML_VULKAN ON CACHE BOOL "Enable Vulkan" FORCE)
+        FetchContent_Declare(vk_hpp GIT_REPOSITORY https://github.com/KhronosGroup/Vulkan-Hpp
+                GIT_TAG v1.3.275
+        )
+        # Pinned for reproducible builds (main @ 2026-11-04)
+        FetchContent_Declare(SPIRV-Headers GIT_REPOSITORY https://github.com/KhronosGroup/SPIRV-Headers
+                GIT_TAG 6efe5ae6b7c6ad29da3f2cc3f164b9c3d72b78b1
+                OVERRIDE_FIND_PACKAGE
+        )
+        FetchContent_MakeAvailable(vk_hpp SPIRV-Headers)
+        include_directories(${vk_hpp_SOURCE_DIR})
+        include_directories(${SPIRV-Headers_SOURCE_DIR}/include)
+        set(Vulkan_INCLUDE_DIR "${ANDROID_NDK}/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include")
+        set(Vulkan_GLSLC_EXECUTABLE "${ANDROID_NDK}/shader-tools/linux-x86_64/glslc" CACHE FILEPATH "" FORCE)
+        set(Vulkan_GLSLANG_VALIDATOR_EXECUTABLE "${Vulkan_GLSLC_EXECUTABLE}" CACHE FILEPATH "" FORCE)
+        set(Vulkan_glslangValidator_FOUND TRUE CACHE BOOL "" FORCE)
+        find_library(Vulkan_LIBRARY vulkan)
+    endif ()
 endif ()
 
 find_library(LOG_LIB log)

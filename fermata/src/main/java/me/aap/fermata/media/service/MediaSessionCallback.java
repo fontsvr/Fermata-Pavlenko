@@ -1193,6 +1193,7 @@ public class MediaSessionCallback extends MediaSessionCompat.Callback
 
 	@Override
 	public void onVideoSizeChanged(MediaEngine engine, int width, int height) {
+		if (engine != getEngine()) return;
 		VideoView v = getVideoView();
 		if (v != null) v.setSurfaceSize(engine);
 	}

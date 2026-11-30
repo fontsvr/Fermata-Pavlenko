@@ -258,33 +258,22 @@ class YoutubeMediaEngine implements MediaEngine, OverlayMenu.SelectionHandler {
 
 	private void videoScalingMenu(OverlayMenu.Builder b) {
 		VideoScale scale = web.getAddon().getScale();
-		b.addItem(me.aap.fermata.R.id.video_scaling_best, null, me.aap.fermata.R.string.video_scaling_best)
-				.setChecked(scale == VideoScale.CONTAIN, true);
-		b.addItem(me.aap.fermata.R.id.video_scaling_fill, null, me.aap.fermata.R.string.video_scaling_fill)
-				.setChecked(scale == VideoScale.FILL, true);
-		b.addItem(R.id.video_scaling_fill_proportional, null, R.string.video_scaling_fill_proportional)
-				.setChecked(scale == VideoScale.COVER, true);
-		b.addItem(me.aap.fermata.R.id.video_scaling_orig, null, me.aap.fermata.R.string.video_scaling_orig)
-				.setChecked(scale == VideoScale.NONE, true);
+		for (VideoScale mode : VideoScale.values()) {
+			b.addItem(mode.menuId, null, mode.label).setChecked(scale == mode, true);
+		}
 		b.setSelectionHandler(this);
 	}
 
 	@Override
 	public boolean menuItemSelected(OverlayMenuItem item) {
 		int itemId = item.getItemId();
-		if (itemId == me.aap.fermata.R.id.video_scaling_best) {
-			web.setScale(VideoScale.CONTAIN);
-			return true;
-		} else if (itemId == me.aap.fermata.R.id.video_scaling_fill) {
-			web.setScale(VideoScale.FILL);
-			return true;
-		} else if (itemId == R.id.video_scaling_fill_proportional) {
-			web.setScale(VideoScale.COVER);
-			return true;
-		} else if (itemId == me.aap.fermata.R.id.video_scaling_orig) {
-			web.setScale(VideoScale.NONE);
-			return true;
-		} else if (item.getData() instanceof Integer) {
+		for (VideoScale mode : VideoScale.values()) {
+			if (itemId == mode.menuId) {
+				web.setScale(mode);
+				return true;
+			}
+		}
+		if (item.getData() instanceof Integer) {
 			int d = item.getData();
 			if ((d & VIDEO_QUALITY_MASK) != 0) web.setVideoQuality(d & ~VIDEO_QUALITY_MASK);
 		}

@@ -3,6 +3,7 @@ package me.aap.fermata.ui.view;
 import static android.media.AudioManager.ADJUST_LOWER;
 import static android.media.AudioManager.ADJUST_RAISE;
 import static android.util.TypedValue.COMPLEX_UNIT_PX;
+import static android.view.InputDevice.SOURCE_TOUCHSCREEN;
 import static androidx.constraintlayout.widget.ConstraintLayout.LayoutParams.PARENT_ID;
 import static me.aap.utils.ui.UiUtils.getTextAppearanceSize;
 import static me.aap.utils.ui.UiUtils.isVisible;
@@ -373,6 +374,16 @@ public class ControlPanelView extends ConstraintLayout
 		return onTouch((VideoView) gestureSource);
 	}
 
+	@Override
+	public void onLongPress(MotionEvent e) {
+		if (e.isFromSource(SOURCE_TOUCHSCREEN) && (gestureSource instanceof VideoView video) &&
+				video.showScaleControl()) {
+			MainActivityDelegate a = getActivity();
+			hideVideoControls(a, video.getVideoInfoView(), a.getFloatingButton());
+			checkPlaybackTimer(a);
+		}
+	}
+
 	public boolean onTouch(VideoView video) {
 		MainActivityDelegate a = getActivity();
 		BodyLayout b = a.getBody();
@@ -389,10 +400,7 @@ public class ControlPanelView extends ConstraintLayout
 		View fb = a.getFloatingButton();
 
 		if (getVisibility() == VISIBLE) {
-			super.setVisibility(GONE);
-			fb.setVisibility(GONE);
-			if (a.getPrefs().getSysBarsOnVideoTouchPref()) a.setFullScreen(true);
-			if (info != null) info.setVisibility(GONE);
+			hideVideoControls(a, info, fb);
 		} else {
 			super.setVisibility(VISIBLE);
 			fb.setVisibility(VISIBLE);
@@ -405,6 +413,14 @@ public class ControlPanelView extends ConstraintLayout
 
 		checkPlaybackTimer(a);
 		return true;
+	}
+
+	private void hideVideoControls(MainActivityDelegate a, @Nullable View info, View floatingButton) {
+		hideTimer = null;
+		super.setVisibility(GONE);
+		floatingButton.setVisibility(GONE);
+		if (a.getPrefs().getSysBarsOnVideoTouchPref()) a.setFullScreen(true);
+		if (info != null) info.setVisibility(GONE);
 	}
 
 	public void onVideoViewTouch(VideoView view, MotionEvent e) {
@@ -461,7 +477,8 @@ public class ControlPanelView extends ConstraintLayout
 
 	public View focusSearch() {
 		View v = findViewById(R.id.seek_bar);
-		return isVisible(v) ? v : findViewById(R.id.control_play_pause);
+		return (isVisible(v) && v.isEnabled() && v.isFocusable())
+				? v : findViewById(R.id.control_play_pause);
 	}
 
 	@Override
@@ -961,12 +978,13 @@ public class ControlPanelView extends ConstraintLayout
 		public void run() {
 			if ((hideTimer != this) || ((mask & MASK_VIDEO_MODE) == 0)) return;
 
-			if (ControlPanelView.this.hasFocus()) {
+			if (ControlPanelView.this.hasFocus() || activity.getFloatingButton().hasFocus()) {
 				hideTimer = new HideTimer(activity, delay, seekMode, views);
 				activity.postDelayed(hideTimer, delay);
 				return;
 			}
 
+			hideTimer = null;
 			if (activity.getPrefs().getSysBarsOnVideoTouchPref()) activity.setFullScreen(true);
 			ControlPanelView.super.setVisibility(GONE);
 

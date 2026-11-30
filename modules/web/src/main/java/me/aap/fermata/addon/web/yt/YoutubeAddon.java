@@ -4,11 +4,13 @@ import static me.aap.fermata.BuildConfig.AUTO;
 
 import android.content.Context;
 import android.os.SystemClock;
+import android.widget.Toast;
 
 import androidx.annotation.IdRes;
 import androidx.annotation.Keep;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 
 import java.util.List;
 
@@ -17,7 +19,9 @@ import me.aap.fermata.addon.AddonInfo;
 import me.aap.fermata.addon.FermataAddon;
 import me.aap.fermata.addon.web.R;
 import me.aap.fermata.addon.web.WebBrowserAddon;
+import me.aap.fermata.ui.activity.MainActivityDelegate;
 import me.aap.fermata.ui.activity.MainActivityPrefs;
+import me.aap.fermata.util.MorpheYoutube;
 import me.aap.utils.function.BooleanSupplier;
 import me.aap.utils.function.IntSupplier;
 import me.aap.utils.function.LongSupplier;
@@ -26,6 +30,7 @@ import me.aap.utils.misc.ChangeableCondition;
 import me.aap.utils.pref.PrefCondition;
 import me.aap.utils.pref.PreferenceSet;
 import me.aap.utils.pref.PreferenceStore;
+import me.aap.utils.ui.UiUtils;
 import me.aap.utils.ui.fragment.ActivityFragment;
 
 /**
@@ -104,6 +109,26 @@ public class YoutubeAddon extends WebBrowserAddon implements PreferenceStore.Lis
 		MainActivityPrefs.get().addBroadcastListener(this);
 		FermataApplication.get().getPreferenceStore().addBroadcastListener(this);
 
+		boolean carScreen = MainActivityDelegate.get(ctx).getAppActivity().isCarActivity();
+		set.addBooleanPref(o -> {
+			o.store = MorpheYoutube.getPreferenceStore();
+			o.pref = MorpheYoutube.OPEN_FROM_YOUTUBE;
+			o.title = me.aap.fermata.R.string.morphe_open_from_youtube;
+			o.subtitle = me.aap.fermata.R.string.morphe_open_from_youtube_sub;
+			o.visibility = visibility;
+		});
+
+		set.addButton(o -> {
+			o.title = me.aap.fermata.R.string.morphe_check_status;
+			o.subtitle = morpheStatus(ctx);
+			o.visibility = visibility;
+			o.onClick = () -> {
+				int status = morpheStatus(ctx);
+				if (carScreen) UiUtils.showInfo(ctx, status);
+				else Toast.makeText(ctx, status, Toast.LENGTH_SHORT).show();
+			};
+		});
+
 		set.addBooleanPref(o -> {
 			o.store = getPreferenceStore();
 			o.pref = YT_OPEN_ON_START;
@@ -161,6 +186,11 @@ public class YoutubeAddon extends WebBrowserAddon implements PreferenceStore.Lis
 		}
 
 		YoutubeSponsorBlock.contributeSettings(getPreferenceStore(), set, visibility);
+	}
+
+	private static int morpheStatus(Context ctx) {
+		return MorpheYoutube.isInstalled(ctx) ? me.aap.fermata.R.string.morphe_status_installed :
+				me.aap.fermata.R.string.morphe_status_not_installed;
 	}
 
 	@Override
@@ -277,7 +307,25 @@ public class YoutubeAddon extends WebBrowserAddon implements PreferenceStore.Lis
 	}
 
 	enum VideoScale {
-		FILL, CONTAIN, COVER, NONE;
+		CONTAIN(me.aap.fermata.R.id.video_scaling_best, me.aap.fermata.R.string.video_scaling_best),
+		FILL(me.aap.fermata.R.id.video_scaling_fill, R.string.video_scaling_stretch),
+		COVER(R.id.video_scaling_fill_proportional, R.string.video_scaling_fill_proportional),
+		NONE(me.aap.fermata.R.id.video_scaling_orig, R.string.video_scaling_unscaled);
+
+		@IdRes
+		final int menuId;
+		@StringRes
+		final int label;
+
+		VideoScale(@IdRes int menuId, @StringRes int label) {
+			this.menuId = menuId;
+			this.label = label;
+		}
+
+		VideoScale next() {
+			VideoScale[] modes = values();
+			return modes[(ordinal() + 1) % modes.length];
+		}
 
 		String prefName() {
 			return name().toLowerCase();

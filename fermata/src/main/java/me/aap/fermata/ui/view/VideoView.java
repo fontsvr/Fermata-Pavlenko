@@ -1,6 +1,7 @@
 package me.aap.fermata.ui.view;
 
 import static android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE;
+import static android.view.InputDevice.SOURCE_TOUCHSCREEN;
 import static android.view.KeyEvent.KEYCODE_DPAD_CENTER;
 import static android.view.KeyEvent.KEYCODE_DPAD_DOWN;
 import static android.view.KeyEvent.KEYCODE_DPAD_LEFT;
@@ -24,6 +25,7 @@ import static me.aap.utils.ui.UiUtils.toIntPx;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -41,6 +43,7 @@ import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
+import android.view.ScaleGestureDetector;
 import android.view.SurfaceHolder;
 import android.view.SurfaceView;
 import android.view.View;
@@ -50,7 +53,9 @@ import android.widget.TextClock;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.circularreveal.CircularRevealFrameLayout;
 
 import java.util.Arrays;
@@ -84,11 +89,18 @@ import me.aap.utils.ui.view.NavBarView;
 public class VideoView extends FrameLayout
 		implements SurfaceHolder.Callback, View.OnLayoutChangeListener, PreferenceStore.Listener,
 		MainActivityListener, BiConsumer<SubGrid.Position, Subtitles.Text> {
+	private static final long SCALE_CONTROL_TIMEOUT_MS = 3500;
 	private final Set<PreferenceStore.Pref<?>> prefChange = new HashSet<>(
 			Arrays.asList(MediaPrefs.VIDEO_SCALE, MediaPrefs.AUDIO_DELAY, MediaPrefs.AUDIO_DELAY_AA,
 					MediaPrefs.SUB_DELAY));
 	private SubDrawer subDrawer;
 	private FutureSupplier<?> createSurface = new Promise<>();
+	private MaterialButton scaleControl;
+	private PlayableItem scaleControlItem;
+	private final Runnable hideScaleControl = this::hideScaleControl;
+	private ScaleGestureDetector scaleGestureDetector;
+	private PlayableItem scaleGestureItem;
+	private boolean pinching;
 
 	public VideoView(Context context) {
 		this(context, null);
@@ -290,58 +302,43 @@ public class VideoView extends FrameLayout
 	}
 
 	public void setSurfaceSize(MediaEngine eng) {
-		if (eng.setSurfaceSize(this)) return;
+		if (!(getChildAt(0) instanceof SurfaceView surface)) return;
 
 		PlayableItem item = eng.getSource();
-		if (item == null) return;
+		if ((scaleControlItem != null) && (scaleControlItem != item)) hideScaleControl();
+		if (eng.setSurfaceSize(this) || (item == null)) return;
 
-		SurfaceView surface = getVideoSurface();
-		ViewGroup.LayoutParams lp = surface.getLayoutParams();
-
+		int viewWidth = getWidth();
+		int viewHeight = getHeight();
 		float videoWidth = eng.getVideoWidth();
 		float videoHeight = eng.getVideoHeight();
-		float videoRatio = videoWidth / videoHeight;
-
-		float screenWidth = getWidth();
-		float screenHeight = getHeight();
+		if ((viewWidth <= 0) || (viewHeight <= 0)) return;
 
 		int width;
 		int height;
 		int scale = item.getPrefs().getVideoScalePref();
+		if (scale == SCALE_4_3) {
+			videoWidth = 4;
+			videoHeight = 3;
+		} else if (scale == SCALE_16_9) {
+			videoWidth = 16;
+			videoHeight = 9;
+		}
+		if (!(videoWidth > 0) || !(videoHeight > 0) ||
+				!Float.isFinite(videoWidth) || !Float.isFinite(videoHeight)) return;
 
-		switch (scale) {
-			case SCALE_4_3:
-			case SCALE_16_9:
-				videoRatio = (scale == SCALE_16_9) ? 16f / 9f : 4f / 3f;
-			default:
-			case SCALE_BEST:
-				float screenRatio = screenWidth / screenHeight;
-
-				if (videoRatio > screenRatio) {
-					width = (int) screenWidth;
-					height = (int) (screenWidth / videoRatio);
-				} else {
-					width = (int) (screenHeight * videoRatio);
-					height = (int) screenHeight;
-				}
-
-				break;
-			case SCALE_FILL:
-				if (videoWidth > videoHeight) {
-					width = (int) screenWidth;
-					height = (int) (screenWidth / videoRatio);
-				} else {
-					width = (int) (screenHeight * videoRatio);
-					height = (int) screenHeight;
-				}
-
-				break;
-			case SCALE_ORIGINAL:
-				width = (int) videoWidth;
-				height = (int) videoHeight;
-				break;
+		if (scale == SCALE_ORIGINAL) {
+			width = Math.round(videoWidth);
+			height = Math.round(videoHeight);
+		} else {
+			float scaleX = viewWidth / videoWidth;
+			float scaleY = viewHeight / videoHeight;
+			float factor = (scale == SCALE_FILL) ? Math.max(scaleX, scaleY) : Math.min(scaleX, scaleY);
+			width = Math.max(1, Math.round(videoWidth * factor));
+			height = Math.max(1, Math.round(videoHeight * factor));
 		}
 
+		ViewGroup.LayoutParams lp = surface.getLayoutParams();
 		if ((lp.width != width) || (lp.height != height)) {
 			lp.width = width;
 			lp.height = height;
@@ -439,14 +436,9 @@ public class VideoView extends FrameLayout
 			case KEYCODE_DPAD_DOWN -> {
 				if ((a = getActivity().peek()) == null) break;
 				p = a.getControlPanel();
-				if (!p.isVideoSeekMode() && isVisible(p)) {
+				if (isVisible(p)) {
 					View v = p.focusSearch();
-					if (v != null) {
-						v.requestFocus();
-						return true;
-					} else {
-						break;
-					}
+					return ((v != null) && v.requestFocus()) || super.onKeyDown(keyCode, event);
 				}
 				b = a.getMediaServiceBinder();
 				b.onRwFfButtonLongClick(false);
@@ -461,8 +453,150 @@ public class VideoView extends FrameLayout
 	private boolean onTouch(@NonNull MotionEvent e) {
 		MainActivityDelegate a = getActivity().peek();
 		if (a == null) return false;
-		a.getControlPanel().onVideoViewTouch(this, e);
+		ControlPanelView panel = a.getControlPanel();
+		int action = e.getActionMasked();
+		if (action == MotionEvent.ACTION_DOWN) {
+			hideScaleControl();
+			pinching = false;
+			scaleGestureItem = e.isFromSource(SOURCE_TOUCHSCREEN) ? getScaleItem(a) : null;
+		}
+
+		if (scaleGestureItem != null) {
+			if (scaleGestureDetector == null) {
+				scaleGestureDetector = new ScaleGestureDetector(getContext(),
+						new ScaleGestureDetector.SimpleOnScaleGestureListener() {
+							@Override
+							public boolean onScale(@NonNull ScaleGestureDetector detector) {
+								return onPinch(detector.getScaleFactor());
+							}
+						});
+				scaleGestureDetector.setQuickScaleEnabled(false);
+				scaleGestureDetector.setStylusScaleEnabled(false);
+			}
+			if (!pinching && (action == MotionEvent.ACTION_POINTER_DOWN)) {
+				pinching = true;
+				hideScaleControl();
+				MotionEvent cancel = MotionEvent.obtain(e);
+				cancel.setAction(MotionEvent.ACTION_CANCEL);
+				panel.onVideoViewTouch(this, cancel);
+				cancel.recycle();
+			}
+			scaleGestureDetector.onTouchEvent(e);
+			if ((action == MotionEvent.ACTION_UP) || (action == MotionEvent.ACTION_CANCEL)) {
+				scaleGestureItem = null;
+			}
+			if (pinching) return true;
+		}
+		panel.onVideoViewTouch(this, e);
 		return true;
+	}
+
+	private boolean onPinch(float factor) {
+		if (!pinching || ((factor > 0.9f) && (factor < 1.1f))) return false;
+		MainActivityDelegate a = getActivity().peek();
+		PlayableItem item = (a == null) ? null : getScaleItem(a);
+		if ((item == null) || (item != scaleGestureItem)) return false;
+		int scale = (factor >= 1.1f) ? SCALE_FILL : SCALE_BEST;
+		MediaPrefs prefs = item.getPrefs();
+		if (prefs.getVideoScalePref() != scale) prefs.setVideoScalePref(scale);
+		return true;
+	}
+
+	@Nullable
+	private PlayableItem getScaleItem(MainActivityDelegate a) {
+		BodyLayout body = a.getBody();
+		if (a.isCarActivity() || !body.isVideoMode() || (body.getVideoView() != this)) return null;
+		MediaSessionCallback callback = a.getMediaSessionCallback();
+		if (callback.getVideoView() != this) return null;
+		PlayableItem item = callback.getCurrentItem();
+		if ((item == null) || !item.isVideo() || item.isStream()) return null;
+		String scheme = item.getLocation().getScheme();
+		return ("file".equals(scheme) || "content".equals(scheme)) ? item : null;
+	}
+
+	boolean showScaleControl() {
+		return updateScaleControl(false);
+	}
+
+	private boolean updateScaleControl(boolean advance) {
+		MainActivityDelegate a = getActivity().peek();
+		MediaEngine engine = (a == null) ? null : a.getMediaSessionCallback().getEngine();
+		PlayableItem item = (engine == null) ? null : getScaleControlItem(a, engine);
+		if ((item == null) || (advance && (item != scaleControlItem))) {
+			hideScaleControl();
+			return false;
+		}
+		if (advance) advanceScaleControl(engine, item);
+		showScaleControl(item, getScaleControlLabel(engine, item));
+		return true;
+	}
+
+	@Nullable
+	protected PlayableItem getScaleControlItem(MainActivityDelegate a, MediaEngine engine) {
+		return getScaleItem(a);
+	}
+
+	@StringRes
+	protected int getScaleControlLabel(MediaEngine engine, PlayableItem item) {
+		return switch (item.getPrefs().getVideoScalePref()) {
+			case SCALE_FILL -> R.string.video_scaling_fill;
+			case SCALE_ORIGINAL -> R.string.video_scaling_orig;
+			case SCALE_4_3 -> R.string.video_scaling_4;
+			case SCALE_16_9 -> R.string.video_scaling_16;
+			default -> R.string.video_scaling_best;
+		};
+	}
+
+	protected void advanceScaleControl(MediaEngine engine, PlayableItem item) {
+		MediaPrefs prefs = item.getPrefs();
+		int next = switch (prefs.getVideoScalePref()) {
+			case SCALE_BEST -> SCALE_FILL;
+			case SCALE_FILL -> SCALE_ORIGINAL;
+			case SCALE_ORIGINAL -> SCALE_4_3;
+			case SCALE_4_3 -> SCALE_16_9;
+			default -> SCALE_BEST;
+		};
+		prefs.setVideoScalePref(next);
+	}
+
+	private void showScaleControl(PlayableItem item, @StringRes int label) {
+		if (scaleControl == null) {
+			Context ctx = getContext();
+			MaterialButton button = new MaterialButton(ctx);
+			button.setAllCaps(false);
+			button.setTextColor(Color.WHITE);
+			button.setBackgroundTintList(ColorStateList.valueOf(0xD9000000));
+			button.setCornerRadius(toIntPx(ctx, 24));
+			button.setFocusable(false);
+			button.setOnClickListener(v -> updateScaleControl(true));
+			FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT,
+					Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+			lp.bottomMargin = toIntPx(ctx, 32);
+			int index = getChildCount();
+			if (getChildAt(index - 1) instanceof TextClock) index--;
+			addView(button, index, lp);
+			scaleControl = button;
+		}
+		scaleControlItem = item;
+		scaleControl.setText(label);
+		scaleControl.setContentDescription(getContext().getString(R.string.video_scaling_next,
+				getContext().getString(label)));
+		scaleControl.setVisibility(VISIBLE);
+		removeCallbacks(hideScaleControl);
+		postDelayed(hideScaleControl, SCALE_CONTROL_TIMEOUT_MS);
+	}
+
+	@Override
+	protected void onVisibilityChanged(@NonNull View changedView, int visibility) {
+		super.onVisibilityChanged(changedView, visibility);
+		if (visibility != VISIBLE) hideScaleControl();
+	}
+
+	private void hideScaleControl() {
+		if (scaleControl == null) return;
+		removeCallbacks(hideScaleControl);
+		scaleControlItem = null;
+		scaleControl.setVisibility(GONE);
 	}
 
 	@Override
@@ -490,8 +624,11 @@ public class VideoView extends FrameLayout
 	@Override
 	public void onActivityEvent(MainActivityDelegate a, long e) {
 		if (handleActivityDestroyEvent(a, e)) {
+			hideScaleControl();
 			a.getMediaSessionCallback().removeVideoView(this);
 			a.getLib().getPrefs().removeBroadcastListener(this);
+		} else if ((e == MODE_CHANGED) && !a.getBody().isVideoMode()) {
+			hideScaleControl();
 		}
 	}
 

@@ -261,6 +261,7 @@ public interface MainActivityPrefs
 		ES,
 		KM,
 		BG,
+		CA,
     ;
 
 		private static final List<Lang> values = List.of(values());

@@ -161,7 +161,7 @@ public class WebBrowserFragment extends MainActivityFragment
 					AddonManager.get().hasAddon(me.aap.fermata.R.id.youtube_fragment)) {
 				String u = url;
 				MainActivityDelegate.getActivityDelegate(requireContext()).onSuccess(a -> {
-					if (a.showFragment(me.aap.fermata.R.id.youtube_fragment) instanceof YoutubeFragment f)
+					if (a.showYoutubeFragmentFromWeb() instanceof YoutubeFragment f)
 						f.loadUrl(u);
 				});
 			} else {

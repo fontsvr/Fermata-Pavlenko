@@ -176,6 +176,7 @@
     <string name="video_scaling_best">Best fit</string>
     <string name="video_scaling_fill">Fill screen</string>
     <string name="video_scaling_orig">Original size</string>
+    <string name="video_scaling_next">%1$s. Tap for the next video format</string>
     <string name="video_scaling_4" translatable="false">4x3</string>
     <string name="video_scaling_16" translatable="false">16x9</string>
 
@@ -385,6 +386,7 @@
         <p><b>Version:</b> %1$s (%2$d)</p>
         <p><b>Home page:</b> <a href="%3$s">%3$s</a></p>
         ]]></string>
+    <string name="about_build_info"><![CDATA[<p><small><b>Fork:</b> fontsvr/Fermata-Pavlenko<br/><b>Package ID:</b> %1$s</small></p>]]></string>
 
     <string name="err_failed_to_play">Failed to play %s</string>
     <string name="err_failed_to_play_cause">Failed to play %1$s: %2$s</string>
@@ -397,4 +399,11 @@
     <string name="err_failed_to_download">Failed to download %1$s</string>
     <string name="err_no_audio_record_perm">Audio recording permission is not granted</string>
     <string name="err_failed_start_service">Failed to start service: %s</string>
+    <string name="morphe_open_from_youtube">Open Morphe YouTube from the YouTube button</string>
+    <string name="morphe_open_from_youtube_sub">Applies to the YouTube button on your phone. Android Auto and TV use the built-in YouTube player.</string>
+    <string name="morphe_check_status">Check Morphe YouTube</string>
+    <string name="morphe_status_installed">Morphe YouTube is installed</string>
+    <string name="morphe_status_not_installed">Morphe YouTube is not installed</string>
+    <string name="morphe_not_installed_fallback">Morphe YouTube is not installed. Opening Fermata\'s built-in player.</string>
+    <string name="morphe_launch_failed_fallback">Could not open Morphe YouTube. Opening Fermata\'s built-in player.</string>
 </resources>

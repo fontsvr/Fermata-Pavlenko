@@ -4,7 +4,6 @@ import static me.aap.utils.text.TextUtils.isNullOrBlank;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
-import android.graphics.Color;
 import android.net.Uri;
 import android.support.v4.media.MediaDescriptionCompat;
 import android.support.v4.media.MediaMetadataCompat;
@@ -41,10 +40,10 @@ public class VideoInfoView extends ConstraintLayout
 	public VideoInfoView(@NonNull Context context, @Nullable AttributeSet attrs, int defStyleAttr) {
 		super(context, attrs, defStyleAttr);
 		inflate(context, R.layout.video_info_layout, this);
+		setBackgroundColor(0xB3000000);
 		getActivity().onSuccess(a -> {
 			a.addBroadcastListener(this, ACTIVITY_DESTROY);
 			a.getMediaServiceBinder().addBroadcastListener(this);
-			setBackgroundColor(Color.BLACK);
 			onPlayableChanged(null, a.getCurrentPlayable());
 		});
 	}

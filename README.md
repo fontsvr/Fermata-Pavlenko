@@ -25,6 +25,25 @@ Supported features:
 * Pluggable media engines: MediaPlayer, ExoPlayer and VLC
 * Video player with support for subtitles and audio streams (VLC Engine only)
 
+## Fermata-Pavlenko by FontsVR
+
+This edition of Andrey Pavlenko's Fermata Media Player adds a Morphe YouTube shortcut, broader Catalan localization, and controls for how videos fit the screen.
+
+### Morphe YouTube
+
+Install Morphe YouTube separately on your phone. In Fermata, open **Settings → Addons → YouTube**. [Morphe official site](https://morphe.software/)
+
+* **Open Morphe YouTube from the YouTube button** makes a press on Fermata's YouTube button launch Morphe on your phone. If Morphe is unavailable, Fermata opens its built-in player. Android Auto and Android TV use the built-in player.
+* **Check Morphe YouTube** shows whether Morphe YouTube is installed.
+* Morphe YouTube uses MicroG-RE for Google account sign-in. [MicroG-RE downloads](https://github.com/MorpheApp/MicroG-RE/releases)
+
+The shortcut was inspired by the [Fermata × Morphe YouTube project by BigJoys](https://github.com/BigJoys/Fermata-x-Morphe-Youtube).
+
+### Catalan and video display
+
+* **Catalan interface.** Catalan translations cover the main app and the built-in web and YouTube add-ons, including their settings and playback controls.
+* **Video scaling.** Choose how a video fits your screen. On a phone, long-press a local video to show the scaling control, or pinch to switch between fitting and filling the screen. The built-in YouTube player also offers scaling controls in fullscreen when using Fermata's playback controls.
+
 ## Building the project
 * Download and install the latest Android SDK or Android Studio from https://developer.android.com/studio/
 * Set the environment variable ANDROID_SDK_ROOT pointing to the SDK directory

@@ -63,9 +63,13 @@ public class YoutubeChromeClient extends FermataChromeClient {
 
 	protected boolean onTouchEvent(View v, MotionEvent event) {
 		if (!isFullScreen()) return false;
-		YoutubeWebView w = (YoutubeWebView) getWebView();
 		// Leave the touches to YouTube's controls, only show the floating button
-		if (w.getAddon().youtubePlayerControls() && !w.videoFullScreen) return super.onTouchEvent(v, event);
+		if (!usesFermataControls()) return super.onTouchEvent(v, event);
 		return getFullScreenView().onTouchEvent(event);
+	}
+
+	boolean usesFermataControls() {
+		YoutubeWebView w = (YoutubeWebView) getWebView();
+		return w.videoFullScreen || !w.getAddon().youtubePlayerControls();
 	}
 }

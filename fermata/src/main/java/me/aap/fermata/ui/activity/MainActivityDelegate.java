@@ -63,6 +63,7 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.annotation.LayoutRes;
 import androidx.annotation.NonNull;
@@ -123,6 +124,7 @@ import me.aap.fermata.ui.fragment.SubtitlesFragment;
 import me.aap.fermata.ui.view.BodyLayout;
 import me.aap.fermata.ui.view.ControlPanelView;
 import me.aap.fermata.ui.view.VideoView;
+import me.aap.fermata.util.MorpheYoutube;
 import me.aap.utils.app.App;
 import me.aap.utils.async.FutureSupplier;
 import me.aap.utils.async.Promise;
@@ -708,6 +710,31 @@ public class MainActivityDelegate extends ActivityDelegate
 		BodyLayout b = getBody();
 		if (b.isVideoMode()) b.setMode(BodyLayout.Mode.BOTH);
 		return super.showFragment(id, input);
+	}
+
+	/** Opens Morphe only for an explicit YouTube navigation button press on the phone. */
+	public boolean openMorpheYoutubeFromButton() {
+		if (isCarActivity() || MorpheYoutube.isTelevision(getContext()) ||
+				!MorpheYoutube.shouldOpenFromYoutube()) return false;
+
+		if (!MorpheYoutube.isInstalled(getContext())) {
+			Toast.makeText(getContext(), R.string.morphe_not_installed_fallback,
+					Toast.LENGTH_LONG).show();
+			return false;
+		}
+
+		if (MorpheYoutube.launch(getContext())) return true;
+
+		Toast.makeText(getContext(), R.string.morphe_launch_failed_fallback,
+				Toast.LENGTH_LONG).show();
+		return false;
+	}
+
+	/** Opens Fermata's YouTube player for a link selected inside the built-in browser. */
+	public ActivityFragment showYoutubeFragmentFromWeb() {
+		BodyLayout b = getBody();
+		if (b.isVideoMode()) b.setMode(BodyLayout.Mode.BOTH);
+		return super.showFragment(R.id.youtube_fragment);
 	}
 
 	protected ActivityFragment createFragment(int id) {

@@ -2,6 +2,7 @@ package me.aap.fermata.engine.vlc;
 
 import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
 import static java.util.Collections.emptyList;
+import static me.aap.fermata.media.pref.MediaPrefs.HW_ACCEL_AUTO;
 import static me.aap.fermata.media.pref.MediaPrefs.HW_ACCEL_DECODING;
 import static me.aap.fermata.media.pref.MediaPrefs.HW_ACCEL_DISABLED;
 import static me.aap.fermata.media.pref.MediaPrefs.HW_ACCEL_FULL;
@@ -113,10 +114,13 @@ public class VlcEngine extends MediaEngineBase
 
 			media.addOption(":input-fast-seek");
 			switch (source.getPrefs().getHwAccelPref()) {
+				case HW_ACCEL_AUTO -> {
+					// Keep hardware decoding while letting VLC present the frame at the right aspect ratio.
+					if (isLocalVideo(source)) disableDirectRendering(media);
+				}
 				case HW_ACCEL_DECODING -> {
 					media.setHWDecoderEnabled(true, true);
-					media.addOption(":no-mediacodec-dr");
-					media.addOption(":no-omxil-dr");
+					disableDirectRendering(media);
 				}
 				case HW_ACCEL_FULL -> media.setHWDecoderEnabled(true, true);
 				case HW_ACCEL_DISABLED -> media.setHWDecoderEnabled(false, false);
@@ -146,6 +150,17 @@ public class VlcEngine extends MediaEngineBase
 		}
 	}
 
+	private static boolean isLocalVideo(@Nullable PlayableItem item) {
+		if ((item == null) || !item.isVideo() || item.isStream()) return false;
+		String scheme = item.getLocation().getScheme();
+		return "file".equals(scheme) || "content".equals(scheme);
+	}
+
+	private static void disableDirectRendering(Media media) {
+		media.addOption(":no-mediacodec-dr");
+		media.addOption(":no-omxil-dr");
+	}
+
 	private void prepared(PendingSource source) {
 		if (source != this.source) {
 			source.close();
@@ -171,6 +186,8 @@ public class VlcEngine extends MediaEngineBase
 	public void stop() {
 		stopped(false);
 		pendingPosition = -1;
+		// Release pending surface changes before the native stop waits for the input thread.
+		if (isLocalVideo(getSource())) player.getVLCVout().detachViews();
 		player.stop();
 		player.detachViews();
 		source.close();
@@ -430,6 +447,7 @@ public class VlcEngine extends MediaEngineBase
 			}
 			case MediaPlayer.Event.Playing -> {
 				if (this.source instanceof VideoSource vs) {
+					if (videoView != null) setSurfaceSize(videoView, vs);
 					PlayableItemPrefs prefs = vs.getItem().getPrefs();
 					MediaEngine.selectMediaStream(prefs::getAudioIdPref, prefs::getAudioLangPref,
 							prefs::getAudioKeyPref, () -> completed(getAudioStreamInfo()),
@@ -513,7 +531,8 @@ public class VlcEngine extends MediaEngineBase
 		int scaleType = src.getItem().getPrefs().getVideoScalePref();
 		player.getVLCVout().setWindowSize(sw, sh);
 
-		if ((src.videoWidth == 0) || (src.videoHeight == 0)) {
+		if ((src.videoWidth <= 0) || (src.videoHeight <= 0) ||
+				(src.visibleVideoWidth <= 0) || (src.visibleVideoHeight <= 0)) {
 			setPlayerLayout(sw, sh, scaleType);
 			setSurfaceLayout(view, MATCH_PARENT, MATCH_PARENT);
 			return;
@@ -528,17 +547,11 @@ public class VlcEngine extends MediaEngineBase
 
 		double dw = sw;
 		double dh = sh;
-		double ar;
-		double vw;
-
-		if (src.videoSarDen == src.videoSarNum) {
-			vw = src.visibleVideoWidth;
-			ar = (double) src.visibleVideoWidth / (double) src.visibleVideoHeight;
-		} else {
-			vw = src.visibleVideoWidth * ((double) src.videoSarNum / (double) src.videoSarDen);
-			ar = vw / src.visibleVideoHeight;
+		double vw = src.visibleVideoWidth;
+		if ((src.videoSarNum > 0) && (src.videoSarDen > 0)) {
+			vw = vw * src.videoSarNum / src.videoSarDen;
 		}
-
+		double ar = vw / src.visibleVideoHeight;
 		double dar = dw / dh;
 
 		switch (scaleType) {
@@ -552,7 +565,7 @@ public class VlcEngine extends MediaEngineBase
 				else dw = dh * ar;
 				break;
 			case SCALE_ORIGINAL:
-				dh = src.videoHeight;
+				dh = src.visibleVideoHeight;
 				dw = vw;
 				break;
 			case SCALE_4_3:
@@ -580,21 +593,21 @@ public class VlcEngine extends MediaEngineBase
 			}
 			case SCALE_FILL -> {
 				VideoTrack t = player.getCurrentVideoTrack();
-				if (t == null) {
+				if ((t == null) || (t.width <= 0) || (t.height <= 0)) {
 					player.setScale(0);
 					player.setAspectRatio(null);
 					break;
 				}
 				float videoW = t.width;
 				float videoH = t.height;
-				boolean swap = t.orientation == VideoTrack.Orientation.LeftBottom ||
-						t.orientation == VideoTrack.Orientation.RightTop;
+				if ((t.sarNum > 0) && (t.sarDen > 0)) videoW = videoW * t.sarNum / t.sarDen;
+				boolean swap = t.orientation >= VideoTrack.Orientation.LeftTop &&
+						t.orientation <= VideoTrack.Orientation.RightBottom;
 				if (swap) {
 					float w = videoW;
 					videoW = videoH;
 					videoH = w;
 				}
-				if (t.sarNum != t.sarDen) videoW = videoW * t.sarNum / t.sarDen;
 				float ar = videoW / videoH;
 				float dar = (float) surfaceW / surfaceH;
 				float scale;

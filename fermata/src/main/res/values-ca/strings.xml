@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <string name="addons">Complements</string>
+    <string name="addon_name_tv">TELEVISIÓ</string>
+    <string name="addon_name_web_browser">Web</string>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <string name="interface_prefs">Interfície</string>
+    <string name="interface_prefs_aa">Android Auto</string>
+    <string name="playback_settings">Configuració de reproducció</string>
+    <string name="playback_control">Control de reproducció</string>
+    <string name="engine_prefs">Motor de medis</string>
+
+    <string name="theme">Tema de l’app</string>
+    <string name="theme_sub">Tema actual: %1$s</string>
+    <string name="theme_light">Clar</string>
+    <string name="theme_dark">Fosc</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_black">Negre</string>
+    <string name="theme_star_wars">Guerra de les Gal·làxies</string>
+    <string name="theme_purple">Morat</string>
+    <string name="theme_classic">Clàssic</string>
+
+    <string name="nav_bar_pos">Posició de la barra de navegació</string>
+    <string name="nav_bar_pos_sub">Posició actual: %1$s</string>
+    <string name="nav_bar_pos_bottom">Fons</string>
+    <string name="nav_bar_pos_left">Esquerra</string>
+    <string name="nav_bar_pos_right">Dreta</string>
+
+    <string name="show_track_icons">Mostrar icones de pista</string>
+    <string name="lang">Idioma</string>
+    <string name="trans_lang">Idioma de traducció</string>
+    <string name="hide_bars">Amagar barres</string>
+    <string name="hide_bars_sub">Ocultar les barras superior i inferior quan apareix el panell de control</string>
+    <string name="show_pg_up_down">Mostrar botons de pàgina amunt/avall</string>
+    <string name="use_dpad_cursor">Usar el cursor per la navegació del D-pad</string>
+    <string name="fullscreen_mode">Mode de pantalla completa</string>
+    <string name="nav_bar_size">Mida de la barra de navegació</string>
+    <string name="tool_bar_size">Tamany de la barra d’eines</string>
+    <string name="control_panel_size">Mida del panell de control</string>
+    <string name="text_icon_size">Tamany del texto i les icones</string>
+    <string name="subtitles_size">Mida del text dels subtítols</string>
+
+    <string name="key_bindings">Dreceres de teclat</string>
+    <string name="key_on_click">Al fer clic</string>
+    <string name="key_on_long_click">Al fer clic llarg</string>
+    <string name="key_on_dbl_click">Al fer doble clic</string>
+    <string name="action_stop">Aturar</string>
+    <string name="action_play">Reproduir</string>
+    <string name="action_pause">Pausar</string>
+    <string name="action_play_pause">Reproduir/Pausar</string>
+    <string name="action_prev">Reproduir anterior</string>
+    <string name="action_next">Reproduir següent</string>
+    <string name="action_prev_folder">Reproduir carpeta anterior</string>
+    <string name="action_next_folder">Reproduir la següent carpeta</string>
+    <string name="action_rw">Rebobinar</string>
+    <string name="action_ff">Avançar ràpid</string>
+    <string name="action_vol_up">Puja volum</string>
+    <string name="action_vol_down">Baixar volum</string>
+    <string name="action_vol_mute_unmute">Silenciar/Activar el so</string>
+    <string name="action_activate_voice_ctrl">Activar el control per veu</string>
+    <string name="action_menu">Menú</string>
+    <string name="action_cp_menu">Menú del panell de control</string>
+    <string name="action_back_or_exit">Enrere o sortir</string>
+    <string name="action_exit">Sortida</string>
+    <string name="action_default">Predeterminat</string>
+    <string name="action_none">Cap</string>
+
+
+    <string name="play_next_on_completion">Juga a continuació al finalitzar</string>
+
+    <string name="rw_ff_click">RW/FF - fes clic a</string>
+    <string name="rw_ff_long_click">RW/FF - clic llarg</string>
+    <string name="prev_next_long_click">Anterior/Següent - clic llarg</string>
+    <string name="play_pause_stop">Aturar al reproduir/pausar clic llarg</string>
+
+    <string name="time">Hora</string>
+    <string name="time_unit">Unitat de temps</string>
+    <string name="time_unit_sub">Valor actual: %1$s</string>
+    <string name="time_unit_second">Segon</string>
+    <string name="time_unit_minute">Minut</string>
+    <string name="time_unit_percent">Per cent</string>
+
+    <string name="video_control">Control de vídeo</string>
+    <string name="video_control_start_delay">Mostrar a l’inici</string>
+    <string name="video_control_touch_delay">Mostrar al tacte</string>
+    <string name="video_control_seek_delay">Mostrar al cerccar</string>
+    <string name="video_aa_show_status">Mostrar barra d’estat a l’Android Auto</string>
+
+    <string name="enable_exoplayer">Activar ExoPlayer</string>
+    <string name="enable_vlcplayer">Activar VLC</string>
+    <string name="preferred_audio_engine">Motor d’audio preferit</string>
+    <string name="preferred_video_engine">Motor de vídeo preferit</string>
+    <string name="engine_installed">Motor de medis instal·lat: %1$s</string>
+    <string name="engine_uninstalled">Motor de medis desinstal·lat: %1$s</string>
+
+    <string name="preferred_media_scanner">Escàner de medis preferit</string>
+    <string name="preferred_media_scanner_default">Predeterminat</string>
+    <string name="preferred_media_scanner_system">Sistema</string>
+
+    <string name="voice_search">Cerca per veu</string>
+    <string name="voice_control">Control per veu</string>
+    <string name="voice_control_fb">Botó flotant</string>
+    <string name="voice_control_sub_long">Activar el control per veu amb una pulsació llarga</string>
+    <string name="voice_control_subst">Sustitució de paraules</string>
+    <string name="voice_control_subst_sub">Reemplaçar una paraula per altra paraula o frase</string>
+    <string name="voice_control_subst_hint">Activat: Reproduir
+Apagat: pausa</string>
+
+    <string name="module_installation">Instalación del módulo: %1$s</string>
+    <string name="install_pending">Instalación pendiente: %1$s</string>
+    <string name="downloading">Descargando %1$s</string>
+    <string name="installing">Instalación de %1$s</string>
+
+    <string name="speed">Velocidad</string>
+    <string name="audio_effects">Efectos de audio</string>
+    <string name="equalier">Igualador</string>
+    <string name="preset_name">Nombre del preajuste</string>
+    <string name="virtualizer">Virtualizador</string>
+    <string name="auto">Coche</string>
+    <string name="binaural">Binaural</string>
+    <string name="transaural">Transaural</string>
+    <string name="bass_boost">Refuerzo de graves</string>
+    <string name="vol_boost">Aumento de volumen</string>
+    <string name="strength">Fuerza</string>
+    <string name="apply_to">Aplicar a</string>
+
+    <string name="video">Vídeo</string>
+    <string name="video_settings">Configuració de vídeo</string>
+    <string name="video_scaling">Escalat de vídeo</string>
+    <string name="hw_accel">Acceleració de hardware</string>
+    <string name="hw_accel_auto">Cotxe</string>
+    <string name="hw_accel_full">Complet</string>
+    <string name="hw_accel_decoding">Descodificació</string>
+    <string name="hw_accel_disabled">Desactivat</string>
+    <string name="video_scaling_best">Millor ajust</string>
+    <string name="video_scaling_fill">Pantalla de farciment</string>
+    <string name="video_scaling_orig">Tamany original</string>
+    <string name="video_scaling_next">%1$s. Toca per passar al format de vídeo següent</string>
+
+
+
+    <string name="audio">Àudio</string>
+    <string name="audio_delay">Retard d’àudio</string>
+    <string name="audio_delay_aa">Retard d’àudio - Android Auto</string>
+    <string name="preferred_audio_lang">Idiomes preferits de transmisió d’àudio</string>
+    <string name="preferred_audio_key">Prefereixi la transmissió d’àudio amb paraules clau</string>
+    <string name="select_audio_stream">Seleccionar transmissió d’àudio</string>
+
+    <string name="subtitles">Subtítols</string>
+    <string name="subtitles_auto">Generat automàticament</string>
+    <string name="subtitle_delay">Retard dels subtítols</string>
+    <string name="display_subtitles">Mostrar subtítols</string>
+    <string name="preferred_sub_lang">Idiomes preferits de subtítols</string>
+    <string name="preferred_sub_key">Preferir subtítols amb paraules clau</string>
+    <string name="select_subtitles">Seleccionar subtítols</string>
+
+    <string name="sub_gen_buf">Longitud del búfer</string>
+    <string name="sub_gen_buf_sub">Precarregar amb anticipació el número especificat de segons</string>
+    <string name="sub_gen_chunk">Longitud del fragment</string>
+    <string name="sub_gen_chunk_sub">Procesar el búfer en fragments de la duradan especificada</string>
+    <string name="sub_gen_model">Model</string>
+    <string name="sub_gen_translate">Traduir</string>
+    <string name="sub_gen_use_gpu">Usar la GPU</string>
+    <string name="sub_gen_single">Segment únic</string>
+    <string name="sub_gen_single_sub">Transcrire tot el fragment amb un sol segment</string>
+    <string name="sub_gen_downloading">Espera mentre es descarrega el model.</string>
+    <string name="sub_gen_download_fail">No s’ha pogut descarregar el model: %s!</string>
+    <string name="sub_gen_cleanup">Eliminar altres models descarregats de la memòria cau</string>
+    <string name="sub_gen_cleanup_done">Eliminat: %s</string>
+
+
+    <string name="eq_hz">%1$s Hz</string>
+    <string name="eq_khz">%1$s kHz</string>
+
+    <string name="current_track">Track actual</string>
+    <string name="current_folder">Carpeta actual</string>
+
+    <string name="folders">Carpetes</string>
+    <string name="favorites">Favorits</string>
+    <string name="playlists">Llistes de reproducció</string>
+    <string name="search">Cercar</string>
+    <string name="filter">Filtre</string>
+    <string name="settings">Preferències</string>
+    <string name="menu">Menú</string>
+    <string name="exit">Sortir</string>
+    <string name="restart">Reiniciar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="got_to_current">Track actual</string>
+
+    <string name="view">Vista</string>
+    <string name="title">Títol</string>
+    <string name="subtitle">Subtítol</string>
+    <string name="seq_num">Número de sequència</string>
+    <string name="track_name">Nom</string>
+    <string name="file_name">Nom d’arxiu</string>
+    <string name="date">Data</string>
+    <string name="random">Aleatori</string>
+    <string name="descending">Descendent</string>
+    <string name="album">Àlbum</string>
+    <string name="artist">Artista</string>
+    <string name="duration">Durada</string>
+
+    <string name="sort_by">Ordenar per</string>
+    <string name="do_not_sort">No ordenar</string>egador
+
+    <string name="play">Reproduir</string>
+    <string name="pause">Pausa</string>
+    <string name="stop">Parar</string>
+    <string name="prev">Anterior</string>
+    <string name="next">Pròxim</string>
+    <string name="rewind">Rebobinar</string>
+    <string name="fast_forward">Avanç ràpid</string>
+    <string name="repeat">Repetir</string>
+    <string name="repeat_disable">No repetir</string>
+    <string name="shuffle">Aleatori</string>
+    <string name="shuffle_disable">No remenar</string>
+    <string name="programme_guide">Programa guiat</string>
+    <string name="favorites_add">Afegir a Favorits</string>
+    <string name="favorites_remove">Eliminar de favorits</string>
+    <string name="mark_watched">Marcar com a vist</string>
+    <string name="mark_unwatched">Marcar com no vist</string>
+    <string name="preferred_media_engine">Motor de medis preferit</string>
+    <string name="by_default">Predeterminat</string>
+
+    <string name="playlist_add">Afegir a la llista de reproducció</string>
+    <string name="playlist_remove_item">Eliminar de la llista de reproducció</string>
+    <string name="playlist_create">Crear llista de reproducció</string>
+    <string name="playlist_remove">Eliminar llista de reproducció</string>
+    <string name="playlist_name">Nom de la llista de reproducció</string>
+
+    <string name="bookmarks">Marcadors</string>
+    <string name="create_bookmark">Crear marcador</string>
+    <string name="remove_bookmark">Eliminar marcador</string>
+    <string name="remove_all_bookmarks">Eliminar tots els marcadors</string>
+    <string name="bookmark_name">Nom</string>
+    <string name="bookmark_time">Hora</string>
+
+    <string name="folder_subtitle">Arxius: %1$d. Carpetes: %2$d.</string>
+    <string name="browsable_subtitle">Pistes: %1$d.</string>
+    <string name="add_folder">Afegir carpeta</string>
+    <string name="remove_folder">Eliminar carpeta</string>
+    <string name="select">Seleccionar</string>
+    <string name="select_all">Seleccionar tot</string>
+    <string name="unselect_all">Anular la selecció de tot</string>
+    <string name="refresh">Actualitzar</string>
+    <string name="rescan">Reescaneig</string>
+    <string name="share">Compartir</string>
+    <string name="edit">Editar</string>
+    <string name="delete">Esborrar</string>
+    <string name="delete_confirm">¿Eliminar %1$s\?</string>
+    <string name="delete_file_title">Eliminar arxiu</string>
+    <string name="delete_file_question">¿Estàs segur de que vols eliminar un arxiu\?</string>
+    <string name="delete_file_failed">No s’ha pogut eliminar l’arxiu %1$s</string>
+    <string name="loading">Carregant…</string>
+    <string name="press_back_again">Prem el botó Enrere un altre cop per sortir.</string>
+    <string name="please_restart_app">Reinicia l’aplicació.</string>
+    <string name="use_phone_to_grant_perm">Fes servir el teu telèfon per otorgar els permisos necessaris.</string>
+
+    <string name="vfs_content">Contingut</string>
+    <string name="vfs_file_system">Sistema d’arxius</string>
+    <string name="vfs_gdrive">Unitat de Google</string>
+
+
+    <string name="m3u_playlist">Llista de reproducció M3U</string>
+    <string name="m3u_playlist_name">Nom</string>
+    <string name="m3u_playlist_location">Ubicació</string>
+    <string name="m3u_playlist_location_hint">URL d’arxiu o http(s)</string>
+
+
+    <string name="m3u_playlist_video">Llista de reproducció de videos</string>
+
+    <string name="eq_manual">Manual</string>
+    <string name="eq_normal">Normal</string>
+    <string name="eq_classical">Clàssic</string>
+    <string name="eq_dance">Ball</string>
+    <string name="eq_flat">Pla</string>
+    <string name="eq_folk">Folk</string>
+    <string name="eq_heavy_metal">Heavy Metal</string>
+    <string name="eq_hip_hop">Hip Hop</string>
+    <string name="eq_jazz">Jazz</string>
+    <string name="eq_pop">Pop</string>
+    <string name="eq_rock">Rock</string>
+
+    <string name="host">Anfitrió</string>
+    <string name="port">Port</string>
+    <string name="path">Ruta</string>
+    <string name="share_name">Nom del recurs compartit</string>
+    <string name="domain">Domini</string>
+    <string name="username">Nom d’usuari</string>
+    <string name="password">Contrasenya</string>
+    <string name="private_key">Clau privada</string>
+    <string name="private_key_pass">Contrasenya de clau privada</string>
+
+    <string name="donate">Cafè per al desenvolupador</string>
+    <string name="donate_text">Si és del teu gust l’aplicació, considera convidar-me a un cafè.</string>
+    <string name="use_phone_for_donation">Si us plau, usa el teu telèfon per comprar un cafè.</string>
+
+    <string name="timer">Temporitzador</string>
+    <string name="hours">Hores</string>
+    <string name="minutes">Minuts</string>
+
+    <string name="enable">Activar</string>
+    <string name="move_left">Moure a l’esquerra</string>
+    <string name="move_right">Moure a la dreta</string>
+    <string name="move_up">Moure cap amunt</string>
+    <string name="move_down">Moure cap avall</string>
+
+    <string name="sys_bars_on_video_touch">Mostrar barres del sistema en el toc del vídeo</string>
+    <string name="play_video_landscape">Reproducció de vídeo en modo horitzontal</string>
+    <string name="clock_pos">Posició del rellotge</string>
+    <string name="clock_pos_none">Cap</string>
+    <string name="clock_pos_left">Esquerra</string>
+    <string name="clock_pos_right">Dreta</string>
+    <string name="clock_pos_center">Centre</string>
+    <string name="change_brightness">Cambiar la brillantor mentre es reprodueix el vídeo</string>
+    <string name="video_brightness">Brillantor del vídeo</string>
+    <string name="change_brightness_sub">La brillantor també es pot cambiar amb un desplaçament dels dos dits</string>
+    <string name="watched_threshold">Llindar de vist</string>
+    <string name="watched_threshold_sub">Vídeo marcat como a vist, si s’ha vist més d’aquest número de porcentatges</string>
+
+    <string name="other">Un altre</string>
+    <string name="check_updates">Cerca actualitzacions a l’inici</string>
+    <string name="update">Actualitzar</string>
+    <string name="update_question">Nova versió %1$s està disponible.
+¿Vols actualizar l’aplicació\?</string>
+    <string name="export_prefs">Exportar preferències a arxiu</string>
+    <string name="export_prefs_sub">Exportar configuracions, carpetes, llistes de reproducción, etc. a un arxiu</string>
+    <string name="export_prefs_ok">Les preferències s’han guardat a l’arxiu %1$s.</string>
+    <string name="export_prefs_failed">Error a l’exportar les preferències: %1$s</string>
+    <string name="import_prefs">Importar preferèncias desde l’arxiu</string>
+    <string name="import_prefs_sub">Importar, prèviament exportat, preferències des del fitxer</string>
+    <string name="import_prefs_ok">Les preferències s’han importat correctament.
+Si us plau, reinicia l’aplicació.</string>
+    <string name="import_prefs_failed">Error en importar preferències: %1$s</string>
+    <string name="prefs_not_found">No s’ha pogut trobat preferències</string>
+    <string name="open_log">Obrir arxiu de registre</string>
+    <string name="unlock_phone_and_grant">Desbloqueja el telèfon i otorga els permisos sol·licitats.</string>
+    <string name="screen_capture_rejected">Sol·licitud de captura de pantalla rebutjada.</string>
+    <string name="accessibility_dsc">El servei d’accessibilitat és utilitzat per Fermata Mirror per a simular events de pantalla tàctil.</string>
+    <string name="media_projection_action_text">Comença ahora</string>
+
+
+    <string name="about">Quant a</string>
+    <string name="about_html"><![CDATA[<H1 align="center">Fermata Media Player</H1>
+        <p>Fermata Media Player és un reproductor d’àudio i vídeo gratuït i de codi obert amb
+        una interfície sencilla i intuïtiva.</p>
+        <p><b>Autor:</b> Andrey Pavlenko</p>
+        <p><b>Versió:</b> %1$s (%2$d)</p>
+        <p><b>Pàgina principal:</b> <a href="%3$s">%3$s</a></p>
+        ]]></string>
+    <string name="about_build_info"><![CDATA[<p><small><b>Repositori:</b> fontsvr/Fermata-Pavlenko<br/><b>Identificador del paquet:</b> %1$s</small></p>]]></string>
+
+    <string name="err_failed_to_play">No s’ha pogut reproduir %s</string>
+    <string name="err_failed_to_play_cause">Error al reproduir %1$s: %2$s</string>
+    <string name="err_unsupported_source_type">Tipus de font no admès: %s</string>
+    <string name="err_playlist_exists">La llista de reproducció ja existeix: %1$s</string>
+    <string name="err_invalid_playlist_name">Nom de llista de reproducció no vàlid: %1$s</string>
+    <string name="err_failed_add_folder">No s’ha pogut afegir la carpeta: %1$s</string>
+    <string name="err_failed_open_url">No s’ha pogut obrir la URL: %1$s</string>
+    <string name="err_failed_install_module">Error en instal·lar el mòdul: %1$s</string>
+    <string name="err_failed_to_download">No s’ha pogut descarregar %1$s</string>
+    <string name="err_no_audio_record_perm">No es concedeix permís d’enregistrament d’àudio</string>
+    <string name="err_failed_start_service">No s’ha pogut iniciar el servei: %s</string>
+
+    <string name="morphe_open_from_youtube">Obrir Morphe YouTube amb el botó YouTube</string>
+    <string name="morphe_open_from_youtube_sub">S’aplica al botó YouTube del mòbil. Android Auto i el televisor fan servir el reproductor integrat.</string>
+    <string name="morphe_check_status">Comprovar si Morphe YouTube està instal·lat</string>
+    <string name="morphe_status_installed">Morphe YouTube està instal·lat</string>
+    <string name="morphe_status_not_installed">Morphe YouTube no està instal·lat</string>
+    <string name="morphe_not_installed_fallback">Morphe YouTube no està instal·lat. S’obre el reproductor integrat de Fermata.</string>
+    <string name="morphe_launch_failed_fallback">No s’ha pogut obrir Morphe YouTube. S’obre el reproductor integrat de Fermata.</string>
+</resources>

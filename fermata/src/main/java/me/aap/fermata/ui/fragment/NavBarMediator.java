@@ -15,6 +15,7 @@ import static me.aap.utils.ui.view.NavBarView.POSITION_RIGHT;
 
 import android.content.Context;
 import android.content.DialogInterface;
+import android.graphics.Rect;
 import android.view.View;
 
 import androidx.annotation.IdRes;
@@ -174,6 +175,9 @@ public class NavBarMediator extends PrefNavBarMediator
 	public void itemSelected(View item, int id, ActivityDelegate a) {
 		if (id == R.id.menu) {
 			showMenu(MainActivityDelegate.get(item.getContext()));
+		} else if ((id == R.id.youtube_fragment) && (a instanceof MainActivityDelegate) &&
+				((MainActivityDelegate) a).openMorpheYoutubeFromButton()) {
+			return;
 		} else {
 			super.itemSelected(item, id, a);
 		}
@@ -191,6 +195,9 @@ public class NavBarMediator extends PrefNavBarMediator
 
 			showMenu(MainActivityDelegate.get(item.getContext()));
 			return true;
+		} else if ((item.getItemId() == R.id.youtube_fragment) &&
+				MainActivityDelegate.get(item.getContext()).openMorpheYoutubeFromButton()) {
+			return true;
 		} else {
 			return super.extItemSelected(item);
 		}
@@ -198,6 +205,9 @@ public class NavBarMediator extends PrefNavBarMediator
 
 	@Override
 	public void itemReselected(View item, int id, ActivityDelegate a) {
+		if ((id == R.id.youtube_fragment) && (a instanceof MainActivityDelegate) &&
+				((MainActivityDelegate) a).openMorpheYoutubeFromButton()) return;
+
 		BodyLayout b = ((MainActivityDelegate) a).getBody();
 		if (b.isVideoMode()) b.setMode(BodyLayout.Mode.BOTH);
 		else super.itemReselected(item, id, a);
@@ -209,7 +219,10 @@ public class NavBarMediator extends PrefNavBarMediator
 		if (direction == FOCUS_UP) {
 			if (!nb.isBottom()) return null;
 			Context ctx = nb.getContext();
-			ControlPanelView p = MainActivityDelegate.get(ctx).getControlPanel();
+			MainActivityDelegate a = MainActivityDelegate.get(ctx);
+			View button = a.getFloatingButton();
+			if ((a.getActiveMenu() == null) && isFloatingButtonAbove(focused, button)) return button;
+			ControlPanelView p = a.getControlPanel();
 			return isVisible(p) ? p.focusSearch() : MediaItemListView.focusSearchLast(ctx, focused);
 		} else if (direction == FOCUS_DOWN) {
 			if (!nb.isBottom()) return null;
@@ -223,6 +236,20 @@ public class NavBarMediator extends PrefNavBarMediator
 		}
 
 		return null;
+	}
+
+	private boolean isFloatingButtonAbove(@Nullable View from, @Nullable View button) {
+		if ((from == null) || (button == null) || !button.isShown() || !button.isFocusable() ||
+				!button.isEnabled()) return false;
+
+		Rect fromBounds = new Rect();
+		Rect buttonBounds = new Rect();
+		if (!from.getGlobalVisibleRect(fromBounds) || !button.getGlobalVisibleRect(buttonBounds)) {
+			return false;
+		}
+		int x = buttonBounds.centerX();
+		return (buttonBounds.centerY() < fromBounds.centerY()) && (x >= fromBounds.left) &&
+				(x < fromBounds.right);
 	}
 
 	@Override
@@ -264,6 +291,7 @@ public class NavBarMediator extends PrefNavBarMediator
 				ScalableTextView v = new ScalableTextView(ctx);
 				String url = "https://github.com/AndreyPavlenko/Fermata";
 				String html = ctx.getString(R.string.about_html, VERSION_NAME, VERSION_CODE, url);
+				html += ctx.getString(R.string.about_build_info, ctx.getPackageName());
 				int pad = UiUtils.toIntPx(ctx, 10);
 				v.setPadding(pad, pad, pad, pad);
 				v.setText(HtmlCompat.fromHtml(html, HtmlCompat.FROM_HTML_MODE_LEGACY));
